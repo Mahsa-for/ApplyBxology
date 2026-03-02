@@ -1,0 +1,51 @@
+{"type": "conjunction", "predicates": ["has_symptom", "has_treatment"], "subject_type": "disease", "support": 0.14705882352941177, "confidence": 0.8}
+{"type": "conjunction", "predicates": ["has_symptom", "subclass_of"], "subject_type": "disease", "support": 0.11764705882352941, "confidence": 0.8}
+{"type": "conjunction", "predicates": ["has_treatment", "subclass_of"], "subject_type": "disease", "support": 0.08823529411764706, "confidence": 0.8}
+{"type": "conjunction", "predicates": ["has_symptom", "has_treatment"], "subject_type": "disease", "support": 0.11764705882352941, "confidence": 0.8}
+{"type": "conjunction", "predicates": ["has_symptom", "risk_factor_for"], "subject_type": "disease", "support": 0.08823529411764706, "confidence": 0.8}
+{"type": "conjunction", "predicates": ["has_treatment", "risk_factor_for"], "subject_type": "disease", "support": 0.08823529411764706, "confidence": 0.8}
+{"type": "conjunction", "predicates": ["has_symptom", "has_treatment"], "subject_type": "disease", "support": 0.11764705882352941, "confidence": 0.8}
+{"type": "conjunction", "predicates": ["has_symptom", "caused_by"], "subject_type": "disease", "support": 0.14705882352941177, "confidence": 0.8}
+{"type": "conjunction", "predicates": ["has_treatment", "caused_by"], "subject_type": "disease", "support": 0.08823529411764706, "confidence": 0.8}
+{"type": "conjunction", "predicates": ["has_symptom", "has_treatment"], "subject_type": "disease", "support": 0.11764705882352941, "confidence": 0.8}
+{"type": "conjunction", "predicates": ["has_symptom", "risk_factor"], "subject_type": "disease", "support": 0.11764705882352941, "confidence": 0.8}
+{"type": "conjunction", "predicates": ["has_treatment", "risk_factor"], "subject_type": "disease", "support": 0.11764705882352941, "confidence": 0.8}
+{"type": "conjunction", "predicates": ["has_symptom", "has_treatment"], "subject_type": "disease", "support": 0.14705882352941177, "confidence": 0.8}
+{"type": "chain", "predicates": ["has_treatment", "treats"], "start": "diabetes", "intermediate": "metformin", "confidence": 0.75}
+{"type": "chain", "predicates": ["has_treatment", "treats"], "start": "diabetes", "intermediate": "insulin", "confidence": 0.75}
+{"type": "chain", "predicates": ["risk_factor_for", "has_symptom"], "start": "hypertension", "intermediate": "heart_disease", "confidence": 0.75}
+{"type": "chain", "predicates": ["risk_factor_for", "has_treatment"], "start": "hypertension", "intermediate": "heart_disease", "confidence": 0.75}
+{"type": "chain", "predicates": ["risk_factor_for", "risk_factor"], "start": "hypertension", "intermediate": "heart_disease", "confidence": 0.75}
+{"type": "chain", "predicates": ["has_treatment", "treats"], "start": "hypertension", "intermediate": "beta_blockers", "confidence": 0.75}
+{"type": "chain", "predicates": ["has_treatment", "treats"], "start": "pneumonia", "intermediate": "antibiotics", "confidence": 0.75}
+{"type": "chain", "predicates": ["has_treatment", "treats"], "start": "heart_disease", "intermediate": "statins", "confidence": 0.75}
+{"type": "chain", "predicates": ["risk_factor", "has_symptom"], "start": "heart_disease", "intermediate": "diabetes", "confidence": 0.75}
+{"type": "chain", "predicates": ["risk_factor", "has_treatment"], "start": "heart_disease", "intermediate": "diabetes", "confidence": 0.75}
+{"type": "chain", "predicates": ["risk_factor", "subclass_of"], "start": "heart_disease", "intermediate": "diabetes", "confidence": 0.75}
+{"type": "chain", "predicates": ["has_treatment", "treats"], "start": "heart_disease", "intermediate": "beta_blockers", "confidence": 0.75}
+{"type": "chain", "predicates": ["risk_factor", "has_symptom"], "start": "heart_disease", "intermediate": "hypertension", "confidence": 0.75}
+{"type": "chain", "predicates": ["risk_factor", "has_treatment"], "start": "heart_disease", "intermediate": "hypertension", "confidence": 0.75}
+{"type": "chain", "predicates": ["risk_factor", "risk_factor_for"], "start": "heart_disease", "intermediate": "hypertension", "confidence": 0.75}
+{"type": "chain", "predicates": ["treats", "has_symptom"], "start": "metformin", "intermediate": "diabetes", "confidence": 0.75}
+{"type": "chain", "predicates": ["treats", "has_treatment"], "start": "metformin", "intermediate": "diabetes", "confidence": 0.75}
+{"type": "chain", "predicates": ["treats", "subclass_of"], "start": "metformin", "intermediate": "diabetes", "confidence": 0.75}
+{"type": "chain", "predicates": ["treats", "has_symptom"], "start": "insulin", "intermediate": "diabetes", "confidence": 0.75}
+{"type": "chain", "predicates": ["treats", "has_treatment"], "start": "insulin", "intermediate": "diabetes", "confidence": 0.75}
+{"type": "chain", "predicates": ["treats", "subclass_of"], "start": "insulin", "intermediate": "diabetes", "confidence": 0.75}
+{"type": "chain", "predicates": ["treats", "has_symptom"], "start": "antibiotics", "intermediate": "pneumonia", "confidence": 0.75}
+{"type": "chain", "predicates": ["treats", "has_treatment"], "start": "antibiotics", "intermediate": "pneumonia", "confidence": 0.75}
+{"type": "chain", "predicates": ["treats", "caused_by"], "start": "antibiotics", "intermediate": "pneumonia", "confidence": 0.75}
+{"type": "chain", "predicates": ["treats", "has_symptom"], "start": "statins", "intermediate": "heart_disease", "confidence": 0.75}
+{"type": "chain", "predicates": ["treats", "has_treatment"], "start": "statins", "intermediate": "heart_disease", "confidence": 0.75}
+{"type": "chain", "predicates": ["treats", "risk_factor"], "start": "statins", "intermediate": "heart_disease", "confidence": 0.75}
+{"type": "chain", "predicates": ["treats", "has_symptom"], "start": "beta_blockers", "intermediate": "heart_disease", "confidence": 0.75}
+{"type": "chain", "predicates": ["treats", "has_treatment"], "start": "beta_blockers", "intermediate": "heart_disease", "confidence": 0.75}
+{"type": "chain", "predicates": ["treats", "risk_factor"], "start": "beta_blockers", "intermediate": "heart_disease", "confidence": 0.75}
+{"type": "chain", "predicates": ["treats", "has_symptom"], "start": "beta_blockers", "intermediate": "hypertension", "confidence": 0.75}
+{"type": "chain", "predicates": ["treats", "has_treatment"], "start": "beta_blockers", "intermediate": "hypertension", "confidence": 0.75}
+{"type": "chain", "predicates": ["treats", "risk_factor_for"], "start": "beta_blockers", "intermediate": "hypertension", "confidence": 0.75}
+{"type": "medical_implication", "disease": "diabetes", "symptoms": ["increased_thirst", "frequent_urination", "fatigue"], "treatments": ["insulin", "metformin"], "confidence": 0.85, "support": 0.15}
+{"type": "medical_implication", "disease": "hypertension", "symptoms": ["dizziness", "headache"], "treatments": ["ace_inhibitors", "beta_blockers"], "confidence": 0.85, "support": 0.15}
+{"type": "medical_implication", "disease": "pneumonia", "symptoms": ["fever", "cough", "chest_pain"], "treatments": ["antibiotics"], "confidence": 0.85, "support": 0.15}
+{"type": "medical_implication", "disease": "heart_disease", "symptoms": ["shortness_of_breath", "chest_pain"], "treatments": ["statins", "beta_blockers"], "confidence": 0.85, "support": 0.15}
+{"type": "medical_implication", "disease": "asthma", "symptoms": ["wheezing", "cough", "shortness_of_breath"], "treatments": ["inhaled_corticoste roids", "bronchodilators"], "confidence": 0.85, "support": 0.15}

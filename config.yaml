@@ -1,0 +1,87 @@
+# KG-LLM Pipeline Configuration
+
+# Data settings
+data:
+  wikidata_endpoint: "https://query.wikidata.org/sparql"
+  pubmedqa_dataset: "pubmedqa"
+  pubmedqa_split: "pqa_artificial"
+  max_kg_triples: 5000  # Reduce for faster testing, increase for better coverage
+  sample_size: 100  # Number of QA examples to use
+  cache_dir: "./data/cache"
+
+# Symbolic rule extraction
+symbolic_rules:
+  min_support: 0.1  # Minimum proportion of KG where rule applies
+  min_confidence: 0.7  # Minimum reliability threshold
+  max_rule_length: 3  # Maximum rule chain length
+  threshold: 0.8  # Threshold for rule application in CoT
+
+# Chain-of-Thought generation
+cot:
+  temperature: 0.7  # Sampling temperature (higher = more diverse)
+  max_tokens: 512  # Maximum tokens per CoT explanation
+  num_samples: 5  # Number of reasoning steps to generate
+  include_negative_examples: true  # Include negative reasoning examples
+
+# Language Model settings
+llm:
+  model_name: "distilbert-base-uncased"  # HuggingFace model identifier
+  # Alternative models:
+  # - "bert-base-uncased"  # Larger, more accurate
+  # - "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract"  # Medical domain
+  # - "google/flan-t5-base"  # Better for generation
+  
+  batch_size: 8  # Training batch size (reduce if OOM)
+  learning_rate: 2e-5  # Learning rate for fine-tuning
+  epochs: 3  # Number of training epochs
+  max_length: 512  # Maximum sequence length
+  warmup_steps: 500  # Warmup steps for learning rate scheduler
+  weight_decay: 0.01  # L2 regularization
+  gradient_accumulation_steps: 1  # Accumulate gradients (for larger effective batch)
+  
+  # Device settings
+  device: "cpu"  # or "cuda" for GPU
+  mixed_precision: false  # Use FP16 training (requires GPU)
+
+# Evaluation settings
+evaluation:
+  metrics:
+    - accuracy
+    - f1
+    - precision
+    - recall
+    - auroc
+  test_split: 0.2  # Proportion for test set
+  validation_split: 0.1  # Proportion for validation
+  random_seed: 42  # For reproducibility
+  stratify: true  # Stratify splits by label
+  
+  # Baseline comparisons
+  compare_baselines:
+    - baseline_llm  # LLM without CoT
+    - symbolic_only  # Only symbolic reasoning
+    - random  # Random baseline
+
+# Logging settings
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_dir: "./logs"
+  log_file: "pipeline.log"
+  console_output: true
+  file_output: true
+
+# Output settings
+output:
+  results_dir: "./results"
+  save_models: true
+  model_dir: "./models"
+  save_intermediate: true  # Save intermediate results (KG, rules, CoT)
+  save_predictions: true
+  save_metrics: true
+
+# Performance settings
+performance:
+  num_workers: 4  # Number of data loading workers
+  prefetch_factor: 2  # Prefetch batches
+  pin_memory: false  # Pin memory (for GPU)
+  use_cache: true  # Cache loaded data
